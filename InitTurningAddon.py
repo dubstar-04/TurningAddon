@@ -70,6 +70,8 @@ def updateMenu(workbench):
 
         if camAddons is None:
             camAddons = QtGui.QMenu("CAM Addons", CAMMenu)
+            # FreeCAD reads the source title from the action when retranslating.
+            camAddons.menuAction().setData(camAddons.title())
             camAddons.setObjectName("CAM_Addons")
 
             dressupMenu = CAMMenu.findChild(QtGui.QMenu, "Path Dressup")
@@ -86,6 +88,7 @@ def updateMenu(workbench):
 
         if addonMenu is None:
             addonMenu = QtGui.QMenu("Turning Addon", camAddons)
+            addonMenu.menuAction().setData(addonMenu.title())
             addonMenu.setObjectName("Turning_Addons")
             addonMenu.setIcon(QtGui.QIcon(getIcon('CAM-TurningAddon.svg')))
             camAddons.addMenu(addonMenu)
