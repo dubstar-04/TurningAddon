@@ -6,7 +6,7 @@
 
 import FreeCAD
 import FreeCADGui
-from PySide import QtGui
+from PySide import QtCore, QtGui
 
 from PathTurnScripts import initialize
 
@@ -118,4 +118,15 @@ def createAction(menu, actionName):
     return action
 
 
-FreeCADGui.getMainWindow().workbenchActivated.connect(updateMenu)
+def scheduleMenuUpdate(workbench):
+    if workbench != "CAMWorkbench":
+        return
+
+    def updateIfActive():
+        if FreeCADGui.activeWorkbench().name() == workbench:
+            updateMenu(workbench)
+
+    QtCore.QTimer.singleShot(0, updateIfActive)
+
+
+FreeCADGui.getMainWindow().workbenchActivated.connect(scheduleMenuUpdate)
